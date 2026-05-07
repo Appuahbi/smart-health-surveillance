@@ -1,0 +1,18 @@
+// config/db.js
+// This file is an optional standalone DB connector.
+// server.js calls mongoose.connect() directly, but if you ever want to
+// test the DB connection in isolation, you can import this file.
+
+const mongoose = require('mongoose');
+
+const connectDB = async () => {
+  try {
+    const conn = await mongoose.connect(process.env.MONGO_URI);
+    console.log(`✅ MongoDB connected: ${conn.connection.host}`);
+  } catch (error) {
+    console.error(`❌ DB Error: ${error.message}`);
+    process.exit(1);
+  }
+};
+
+module.exports = connectDB;
